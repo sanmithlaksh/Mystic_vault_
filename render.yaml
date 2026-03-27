@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mystic-vault-backend
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 3001
+      - key: SUPABASE_URL
+        value: https://xwyyquoetdtrifodtoqj.supabase.co
+      - key: SUPABASE_KEY
+        sync: false   # set this manually in Render dashboard
+    autoDeploy: true
